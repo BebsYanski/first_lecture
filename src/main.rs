@@ -1,14 +1,18 @@
-use std::io;
 fn main() {
-    let mut age = String::new();
+    println!("Hello, world!");
+    println!("{}", is_armstrong_number(153));
+}
 
-    println!("What is your age?");
+pub fn is_armstrong_number(num: u32) -> bool {
+    // todo!("true if {num} is an armstrong number")
+    let num_string: String = num.to_string();
+    let n = num_string.len();
+    let mut sum = 0;
 
-    io::stdin()
-        .read_line(&mut age)
-        .expect("Failed to read line");
+    for digit in num_string.chars() {
+        let dig: i32 = digit.to_string().parse().expect("Not a number");
+        sum = dbg!(sum + dig.pow(n as u32));
+    }
 
-    let age: u32 = age.trim().parse().expect("Enter a valid number");
-
-    println!("Your age is {}", age as f64 + 10.1);
+    sum as u32 == num
 }
